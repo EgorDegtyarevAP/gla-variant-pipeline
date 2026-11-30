@@ -1,5 +1,5 @@
 PY=python
-all: stage1 stage2 stage3 stage4 stage5 stage6 stage6b stage7
+all: stage1 stage2 stage3 stage4 stage5 stage6 stage6b stage7 stage8
 stage1:
 	$(PY) scripts/01_ingest_clinvar.py
 	$(PY) scripts/02_ingest_gnomad.py
@@ -23,5 +23,11 @@ stage6b:
 stage7:
 	$(PY) scripts/11_figures.py
 	$(PY) scripts/12_pymol.py
+stage8:
+	$(PY) scripts/15_review_response.py
+# stage8b needs outbound HTTPS to rest.ensembl.org, so it is not part of `all`;
+# its outputs and response cache are committed once and reused.
+stage8b:
+	$(PY) scripts/16_fetch_ensembl_taxonomy.py
 test:
 	$(PY) -m pytest -q tests

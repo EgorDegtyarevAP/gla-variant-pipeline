@@ -1,0 +1,159 @@
+{
+  "seed": 20261021,
+  "statsmodels": "0.15.0",
+  "model_sample": {
+    "n_substitutions": 1697,
+    "n_positions": 385
+  },
+  "standardisation_unit": "SD computed on the rows the model is fitted on (n = 1697), i.e. substitution-weighted",
+  "gee_cov_type": "robust",
+  "vif": {
+    "rsa": 1.555,
+    "dist_ligand": 1.488,
+    "conservation": 2.017,
+    "blosum62": 1.15,
+    "active_site_i": 1.183,
+    "alt_seen_i": 1.509
+  },
+  "condition_number": 2.61,
+  "weights": {
+    "n_kept": 177,
+    "n_effective_inverse_simpson": 123.8,
+    "fraction_of_n": 0.6996,
+    "relative_min": 0.409,
+    "relative_median": 0.778,
+    "relative_max": 5.439
+  },
+  "rho_weighted_vs_unweighted": 0.9894,
+  "redundancy_sensitivity": [
+    {
+      "scheme": "full retained set",
+      "clustering_threshold": "",
+      "n_clusters": 177,
+      "n_sequences": 177,
+      "n_valid_positions": 410,
+      "spearman_vs_full": 1.0,
+      "spearman_sd": "",
+      "auc_non_amenable_vs_amenable": 0.7537,
+      "auc_sd": ""
+    },
+    {
+      "scheme": "<= 1 sequence(s) per cluster",
+      "clustering_threshold": "identity >= 0.95",
+      "n_clusters": 110,
+      "n_sequences": 110,
+      "n_valid_positions": 410,
+      "spearman_vs_full": 0.9985,
+      "spearman_sd": 0.0001,
+      "auc_non_amenable_vs_amenable": 0.7546,
+      "auc_sd": 0.0005
+    },
+    {
+      "scheme": "<= 2 sequence(s) per cluster",
+      "clustering_threshold": "identity >= 0.95",
+      "n_clusters": 110,
+      "n_sequences": 132,
+      "n_valid_positions": 410,
+      "spearman_vs_full": 0.9993,
+      "spearman_sd": 0.0001,
+      "auc_non_amenable_vs_amenable": 0.7545,
+      "auc_sd": 0.0003
+    },
+    {
+      "scheme": "<= 1 sequence(s) per cluster",
+      "clustering_threshold": "identity >= 0.90",
+      "n_clusters": 83,
+      "n_sequences": 83,
+      "n_valid_positions": 410,
+      "spearman_vs_full": 0.9948,
+      "spearman_sd": 0.0007,
+      "auc_non_amenable_vs_amenable": 0.7545,
+      "auc_sd": 0.0017
+    },
+    {
+      "scheme": "<= 2 sequence(s) per cluster",
+      "clustering_threshold": "identity >= 0.90",
+      "n_clusters": 83,
+      "n_sequences": 109,
+      "n_valid_positions": 410,
+      "spearman_vs_full": 0.997,
+      "spearman_sd": 0.0005,
+      "auc_non_amenable_vs_amenable": 0.7572,
+      "auc_sd": 0.001
+    },
+    {
+      "scheme": "<= 1 sequence(s) per cluster",
+      "clustering_threshold": "identity >= 0.80",
+      "n_clusters": 30,
+      "n_sequences": 30,
+      "n_valid_positions": 409,
+      "spearman_vs_full": 0.9741,
+      "spearman_sd": 0.0026,
+      "auc_non_amenable_vs_amenable": 0.739,
+      "auc_sd": 0.0025
+    },
+    {
+      "scheme": "<= 2 sequence(s) per cluster",
+      "clustering_threshold": "identity >= 0.80",
+      "n_clusters": 30,
+      "n_sequences": 43,
+      "n_valid_positions": 410,
+      "spearman_vs_full": 0.9821,
+      "spearman_sd": 0.0019,
+      "auc_non_amenable_vs_amenable": 0.7449,
+      "auc_sd": 0.002
+    },
+    {
+      "scheme": "<= 1 sequence(s) per cluster",
+      "clustering_threshold": "identity >= 0.70",
+      "n_clusters": 10,
+      "n_sequences": 10,
+      "n_valid_positions": 408,
+      "spearman_vs_full": 0.9224,
+      "spearman_sd": 0.0051,
+      "auc_non_amenable_vs_amenable": 0.7251,
+      "auc_sd": 0.0037
+    },
+    {
+      "scheme": "<= 2 sequence(s) per cluster",
+      "clustering_threshold": "identity >= 0.70",
+      "n_clusters": 10,
+      "n_sequences": 14,
+      "n_valid_positions": 409,
+      "spearman_vs_full": 0.9399,
+      "spearman_sd": 0.0041,
+      "auc_non_amenable_vs_amenable": 0.7303,
+      "auc_sd": 0.0035
+    },
+    {
+      "scheme": "most-similar half of the orthologues removed",
+      "clustering_threshold": "identity to human < 0.728",
+      "n_clusters": "",
+      "n_sequences": 88,
+      "n_valid_positions": 408,
+      "spearman_vs_full": 0.9647,
+      "spearman_sd": "",
+      "auc_non_amenable_vs_amenable": 0.7535,
+      "auc_sd": ""
+    }
+  ],
+  "block_bootstrap": {
+    "n_positions": 410,
+    "spearman_rho": 0.63723,
+    "p_nominal_assuming_independent_positions": 4.301423773589907e-48,
+    "block_length_residues": 20,
+    "n_draws": 10000,
+    "block_bootstrap_ci95": [
+      0.5777,
+      0.6939
+    ],
+    "p_circular_block_permutation": 0.0001,
+    "seed": 20261021
+  },
+  "cpg_missense_denominator": {
+    "independent_enumeration": 2859,
+    "stage3": 2850,
+    "note": "the difference is the three start-codon bases times three alternatives, which stage 3 classifies as start_lost rather than missense; the CpG counts are unaffected"
+  },
+  "largest_rounding_shift": 0.07463
+}

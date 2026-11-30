@@ -1,0 +1,13 @@
+{
+  "n_positions": 410,
+  "spearman_rho": 0.63723,
+  "p_nominal_assuming_independent_positions": 4.301423773589907e-48,
+  "block_length_residues": 20,
+  "n_draws": 10000,
+  "block_bootstrap_ci95": [
+    0.5777,
+    0.6939
+  ],
+  "p_circular_block_permutation": 0.0001,
+  "seed": 20261021
+}

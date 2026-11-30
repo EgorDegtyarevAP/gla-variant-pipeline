@@ -1,0 +1,5 @@
+class,n_possible,n_cpg_transitions,p_null_full_precision,p_null_pct_2dp
+all_coding,3870,38,0.009819121447028423,0.98
+missense,2859,25,0.008744316194473592,0.87
+synonymous,819,9,0.01098901098901099,1.1
+nonsense,185,4,0.021621621621621623,2.16

@@ -22,6 +22,8 @@ Principle: raw files -> scripts -> tables/figures. No manual edits of any file i
 | 6b | 13_multivariable.py | processed features | results/tables/stats_G_* (GEE model, feature correlation, model comparison) |
 | 6c | 14_active_site_sensitivity.py | processed features | results/tables/stats_H_active_site_sensitivity.csv |
 | 7 | 11_figures.py | processed + results | results/figures/* |
+| 8 | 15_review_response.py | processed features, ortholog FASTA, NM_000169 | results/tables/stats_I_*, stats_J_*, stats_K_*, conservation_qc_weights.csv |
+| 8b | 16_fetch_ensembl_taxonomy.py | ortholog FASTA + Ensembl REST (network) | results/tables/conservation_taxonomy*.csv, ensembl_cache.json |
 
 Three analysis levels are kept separate: level 1 (CpG, stage 3), level 2 (structure, stages 4), level 3 (conservation, stage 5).
 See docs/schema.md for the master table contract and docs/samples.md for sample definitions.
@@ -37,6 +39,13 @@ See docs/schema.md for the master table contract and docs/samples.md for sample 
 | 6b multivariable model | done: logistic GEE clustered on residue, `results/tables/stats_G_*` |
 | 6c active-site sensitivity | done: `results/tables/stats_H_active_site_sensitivity.csv` |
 | 7 figures | done: `results/figures/fig1-5` (pdf/png/svg; fig5 = conservation). `fig6_structure.pml` is generated but not rendered here (no PyMOL): check it by eye |
+| 8 review response | done: variance inflation factors for the GEE predictors (max 2.02, condition number 2.61), conservation recomputed with the orthologues capped per identity cluster (rho 0.92-0.999 against the full set, AUC 0.725-0.757 against 0.754), moving-block bootstrap and circular block permutation for the conservation/density correlation (CI95 0.578-0.694, p <= 1e-4), and the CpG null re-enumerated independently with every test at full and at rounded precision. The stage asserts the published GEE sample, GEE coefficients, AUC, Spearman rho and all six CpG p-values before writing anything, so it also serves as a regression test |
+| 8b species names | **not run**: needs outbound HTTPS to rest.ensembl.org, which the analysis host did not have. Run `make stage8b` once on a networked machine and commit `results/tables/conservation_taxonomy*.csv` together with `ensembl_cache.json`; the taxonomic composition of Table S3 is blocked on it |
+
+`validation/` holds the independent re-projection of the harmonised table through `biocommons/hgvs`, UTA and
+VariantValidator (`validation/VALIDATION.md`). It is **not part of the pipeline and has not been run**: it needs
+outbound access to UTA on port 5432. The manuscript states the corresponding limitation in Section 7.5 rather
+than claiming the check; run it and the limitation can be replaced by a concordance figure.
 
 `data/legacy/` holds the earlier merged tables; the pipeline never reads them except for the cross-check in the audit report.
 Domain boundaries are intentionally not hard-coded: add them to config.yaml with a citation once confirmed.

@@ -1,0 +1,11 @@
+scheme,clustering_threshold,n_clusters,n_sequences,n_valid_positions,spearman_vs_full,spearman_sd,auc_non_amenable_vs_amenable,auc_sd
+full retained set,,177,177,410,1.0,,0.7537,
+<= 1 sequence(s) per cluster,identity >= 0.95,110,110,410,0.9985,0.0001,0.7546,0.0005
+<= 2 sequence(s) per cluster,identity >= 0.95,110,132,410,0.9993,0.0001,0.7545,0.0003
+<= 1 sequence(s) per cluster,identity >= 0.90,83,83,410,0.9948,0.0007,0.7545,0.0017
+<= 2 sequence(s) per cluster,identity >= 0.90,83,109,410,0.997,0.0005,0.7572,0.001
+<= 1 sequence(s) per cluster,identity >= 0.80,30,30,409,0.9741,0.0026,0.739,0.0025
+<= 2 sequence(s) per cluster,identity >= 0.80,30,43,410,0.9821,0.0019,0.7449,0.002
+<= 1 sequence(s) per cluster,identity >= 0.70,10,10,408,0.9224,0.0051,0.7251,0.0037
+<= 2 sequence(s) per cluster,identity >= 0.70,10,14,409,0.9399,0.0041,0.7303,0.0035
+most-similar half of the orthologues removed,identity to human < 0.728,,88,408,0.9647,,0.7535,

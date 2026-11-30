@@ -1,0 +1,7 @@
+predictor,VIF,tolerance
+rsa,1.555,0.6431
+dist_ligand,1.4876,0.6722
+conservation,2.017,0.4958
+blosum62,1.1496,0.8698
+active_site_i,1.1832,0.8452
+alt_seen_i,1.5092,0.6626

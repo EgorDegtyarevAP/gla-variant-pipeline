@@ -34,9 +34,53 @@ maps build order to module. Every figure is written as PDF, PNG and SVG to `resu
 | (active-site cut-off sensitivity, Sections 2.5 and 3.3) | `results/tables/stats_H_active_site_sensitivity.csv` |
 | (MSA QC) | `results/tables/conservation_qc.csv` |
 | (exclusions, legacy cross-check) | `results/tables/excluded_or_unresolved.csv`, `legacy_v2_diff.csv`, `legacy_v2_status_diff.csv` |
+| Table S2 — multicollinearity of the model features (Section 2.7) | `results/tables/stats_I_multicollinearity.csv`, `stats_I_feature_correlation_rerun.csv` |
+| Table S2 — dependence-aware interval for the conservation/density correlation (Sections 3.4, 7.5) | `results/tables/stats_I_block_bootstrap.json` |
+| Table S2 — CpG null at full precision, and every test at both precisions (Sections 2.4, 2.7, 3.2) | `results/tables/stats_K_cpg_null_enumerated.csv`, `stats_K_cpg_precision.csv` |
+| Table S3 — orthologue QC with Henikoff weights (Section 2.6) | `results/tables/conservation_qc_weights.csv` |
+| Table S3 — species names and taxonomic composition (Section 2.6) | `results/tables/conservation_taxonomy_table.csv`, `conservation_taxon_summary.csv` |
+| Table S5 — sensitivity to phylogenetic redundancy (Sections 2.6, 7.5) | `results/tables/stats_J_redundancy_sensitivity.csv` |
 
 The harmonised table holds 3505 unique coding-level changes (`docs/audit_report.md`), of which
 1109 are ClinVar pathogenic or likely pathogenic. The figure 3533 in earlier drafts was the row
 count of the superseded merged CSV in `data/legacy/` and is not used.
 
-See `LOG.md` for the full provenance record and `docs/audit_report.md` for the harmonisation audit.
+## Review response (stage 8)
+
+`scripts/15_review_response.py` adds the four computations requested at review and
+re-checks the published ones before computing anything new: it asserts that the GEE
+sample is 1697 substitutions over 385 positions, that the GEE coefficients match
+`stats_G_gee_amenability.csv`, that the conservation AUC matches
+`stats_A3_conservation.csv`, that the conservation/density Spearman rho matches
+`stats_F_conservation_summary.csv`, and that every CpG p-value matches
+`cpg_enrichment.csv`. The stage fails rather than writing output if any of those drifts,
+so it doubles as a regression test of the manuscript's numbers.
+
+`scripts/16_fetch_ensembl_taxonomy.py` (stage 8b) resolves the alignment's stable IDs to
+species names and NCBI clades through the Ensembl REST API. It is the only stage that
+needs network access, so it is excluded from `make all`; its outputs and the raw API
+responses (`results/tables/ensembl_cache.json`) are committed, and later runs read the
+cache.
+
+Two notes on definitions, both surfaced by stage 8:
+
+- the independent enumeration of the coding substitution space gives 2859 possible
+  missense substitutions against stage 3's 2850. The difference is exactly nine — the
+  three start-codon bases times three alternatives — because stage 3 classifies those as
+  `start_lost`. CpG counts are identical (38 of 3870), and no test is affected;
+- the CpG null proportions are quoted in the manuscript rounded to two decimals. The
+  two-sided exact binomial p-value is a step function of the null proportion, so
+  recomputing a test from the rounded figure can move it: for ClinVar P/LP missense from
+  0.188 to 0.263, while the other five comparisons move by at most 3e-4.
+  `stats_K_cpg_precision.csv` reports both columns side by side.
+
+`LOG.md` was missing from the snapshot used for the second review round and has been restored; it
+now carries the 2026-11-17 entry for stage 8.
+
+See `docs/audit_report.md` for the harmonisation audit.
+
+
+## Archive
+
+Zenodo concept DOI: https://doi.org/10.5281/zenodo.24077498 (resolves to the latest version). Cite the specific version deposited with the
+submission, not the GitHub URL alone.

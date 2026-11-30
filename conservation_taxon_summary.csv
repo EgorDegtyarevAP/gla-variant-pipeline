@@ -1,0 +1,19 @@
+taxon_group,n_input,n_kept,pct_of_kept_sequences,pct_of_total_weight
+Actinopterygii,63,63,31.82,33.33
+Mammalia: Primates,25,25,12.63,12.99
+Mammalia: Rodentia,20,20,10.1,10.73
+Mammalia: Artiodactyla (incl. Cetacea),19,19,9.6,10.17
+Reptilia (non-avian),14,14,7.07,6.78
+Aves,13,13,6.57,6.78
+Mammalia: Carnivora,12,12,6.06,6.78
+Mammalia: other placental,8,8,4.04,3.39
+Mammalia: Marsupialia,5,5,2.53,2.82
+Invertebrata (outgroup),3,3,1.52,0.0
+Mammalia: Chiroptera,3,3,1.52,1.69
+Mammalia: Lagomorpha,3,3,1.52,0.56
+Amphibia,2,2,1.01,1.13
+Cyclostomata,2,2,1.01,0.56
+Tunicata,2,2,1.01,0.0
+Mammalia: Perissodactyla,2,2,1.01,1.13
+Mammalia: Monotremata,1,1,0.51,0.56
+Sarcopterygii (coelacanth),1,1,0.51,0.56

@@ -1,0 +1,45 @@
+# Independent validation and review-response computations
+# (Supplementary File S2; see VALIDATION.md)
+#
+# IMPORTANT -- hgvs is deliberately NOT listed here.
+#
+# hgvs declares biocommons.seqrepo as a dependency, which requires pysam.
+# pysam ships no Windows wheels at all, and no wheel for a Python version
+# newer than the ones its release targets; pip then tries to build it from
+# source and fails in "Getting requirements to build wheel". hgvs imports
+# biocommons.seqrepo lazily and only when HGVS_SEQREPO_DIR or
+# HGVS_SEQREPO_URL is set, so on the default (NCBI) sequence route neither
+# package is ever used and both can be omitted.
+#
+# Install in two steps:
+#
+#     pip install -r requirements-validation.txt
+#     pip install --no-deps "hgvs>=1.5.4"
+#
+# or run ./install_validation_env.sh, which does both.
+#
+# Do NOT set HGVS_SEQREPO_DIR / HGVS_SEQREPO_URL on this route, and use
+# --seq-cache (on by default) so sequences are fetched once and reused.
+#
+# For a local SeqRepo instead (POSIX only, needs pysam), see Route B in
+# VALIDATION.md.
+
+# --- hgvs runtime dependencies, minus biocommons.seqrepo ---
+psycopg2-binary>=2.9.9     # avoids compiling psycopg2 against libpq headers
+attrs>=17.4.0
+bioutils<1.0,>=0.4.0
+configparser>=3.3.0
+importlib_resources
+ipython
+parsley
+
+# --- validate_hgvs.py ---
+requests>=2.31.0
+tqdm>=4.66.0
+
+# --- supplementary_stats.py ---
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+statsmodels>=0.14
+biopython>=1.83
